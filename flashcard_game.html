@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang='nl'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<title>Flashcard Spel: Planten</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin: 0;
+        padding: 20px;
+    }
+    h1 {
+        color: #2c3e50;
+    }
+    .flashcard-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+        margin-top: 20px;
+    }
+    .flashcard {
+        width: 200px;
+        height: 150px;
+        perspective: 1000px;
+        cursor: pointer;
+    }
+    .card-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        text-align: center;
+        transition: transform 0.8s;
+        transform-style: preserve-3d;
+    }
+    .flashcard.flipped .card-inner {
+        transform: rotateY(180deg);
+    }
+    .card-front, .card-back {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        backface-visibility: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        font-size: 16px;
+        padding: 10px;
+    }
+    .card-front {
+        background-color: #3498db;
+        color: white;
+    }
+    .card-back {
+        background-color: #ecf0f1;
+        color: #2c3e50;
+        transform: rotateY(180deg);
+    }
+</style>
+</head>
+<body>
+<h1>Flashcard Spel: Planten</h1>
+<p>Klik op een kaart om de vraag en het antwoord te zien.</p>
+<div class='flashcard-container'>
+</div>
+<script>
+    const flashcards = [
+        {question: 'Wat is de functie van een stengel?', answer: 'Stevigheid, dragen van bladeren en transport van water en mineralen.'},
+        {question: 'Waar zie je vaatbundels duidelijk?', answer: 'In bladeren, als nerven.'},
+        {question: 'Wat zijn jaarringen?', answer: 'Lichte en donkere banden in hout die groeiperioden aangeven.'},
+        {question: 'Waarom zijn lichte jaarringen groot?', answer: 'Ze ontstaan in het voorjaar bij snelle groei.'},
+        {question: 'Waarom zijn donkere jaarringen klein?', answer: 'Ze ontstaan in droge periodes zoals de zomer.'},
+        {question: 'Wat is een gewas?', answer: 'Een plant die door mensen wordt geteeld voor voedsel of andere producten.'},
+        {question: 'Welke delen van planten eten we vaak?', answer: 'Wortels, stengels, bladeren, bloemen, vruchten en zaden.'},
+        {question: 'Noem een voorbeeld van een eetbare wortel.', answer: 'Wortel (groente).'},
+        {question: 'Noem een voorbeeld van een eetbare stengel.', answer: 'Bleekselderij.'},
+        {question: 'Noem een voorbeeld van een eetbare bloem.', answer: 'Bloemkool.'}
+    ];
+
+    const container = document.querySelector('.flashcard-container');
+
+    flashcards.forEach(card => {
+        const flashcard = document.createElement('div');
+        flashcard.classList.add('flashcard');
+
+        const inner = document.createElement('div');
+        inner.classList.add('card-inner');
+
+        const front = document.createElement('div');
+        front.classList.add('card-front');
+        front.textContent = card.question;
+
+        const back = document.createElement('div');
+        back.classList.add('card-back');
+        back.textContent = card.answer;
+
+        inner.appendChild(front);
+        inner.appendChild(back);
+        flashcard.appendChild(inner);
+
+        flashcard.addEventListener('click', () => {
+            flashcard.classList.toggle('flipped');
+        });
+
+        container.appendChild(flashcard);
+    });
+</script>
+</body>
+</html>

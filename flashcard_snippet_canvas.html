@@ -1,0 +1,95 @@
+
+<div id='flashcard-game'>
+  <h2>Flashcard Spel: Planten</h2>
+  <p>Klik op een kaart om het antwoord te zien. Klik op 'Correct' als je het goed had. Punten: <span id='score'>0</span></p>
+  <button id='shuffle-btn'>Shuffle kaarten</button>
+  <div class='flashcard-container'></div>
+</div>
+
+<style>
+  #flashcard-game { font-family: Arial, sans-serif; text-align: center; }
+  .flashcard-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin-top: 20px; }
+  .flashcard { width: 200px; height: 150px; perspective: 1000px; cursor: pointer; }
+  .card-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.8s; transform-style: preserve-3d; }
+  .flashcard.flipped .card-inner { transform: rotateY(180deg); }
+  .card-front, .card-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; display: flex; align-items: center; justify-content: center; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); font-size: 14px; padding: 10px; }
+  .card-front { background-color: #3498db; color: white; }
+  .card-back { background-color: #ecf0f1; color: #2c3e50; transform: rotateY(180deg); flex-direction: column; }
+  .correct-btn { margin-top: 10px; padding: 5px 10px; background-color: #2ecc71; color: white; border: none; border-radius: 5px; cursor: pointer; }
+</style>
+
+<script>
+  const flashcards = [
+    {question: 'Wat is de functie van een stengel?', answer: 'Stevigheid, dragen van bladeren en transport van water en mineralen.'},
+    {question: 'Waar zie je vaatbundels duidelijk?', answer: 'In bladeren, als nerven.'},
+    {question: 'Wat zijn jaarringen?', answer: 'Lichte en donkere banden in hout die groeiperioden aangeven.'},
+    {question: 'Waarom zijn lichte jaarringen groot?', answer: 'Ze ontstaan in het voorjaar bij snelle groei.'},
+    {question: 'Waarom zijn donkere jaarringen klein?', answer: 'Ze ontstaan in droge periodes zoals de zomer.'},
+    {question: 'Wat is een gewas?', answer: 'Een plant die door mensen wordt geteeld voor voedsel of andere producten.'},
+    {question: 'Welke delen van planten eten we vaak?', answer: 'Wortels, stengels, bladeren, bloemen, vruchten en zaden.'},
+    {question: 'Noem een voorbeeld van een eetbare wortel.', answer: 'Wortel (groente).'},
+    {question: 'Noem een voorbeeld van een eetbare stengel.', answer: 'Bleekselderij.'},
+    {question: 'Noem een voorbeeld van een eetbare bloem.', answer: 'Bloemkool.'},
+    {question: 'Waarom zijn planten belangrijk voor al het leven?', answer: 'Ze produceren zuurstof en vormen de basis van voedselketens.'},
+    {question: 'Hoe dragen planten bij naast zuurstofproductie?', answer: 'Voedsel, medicijnen, materialen, schaduw en klimaatregulatie.'},
+    {question: 'Welke delen van een plant kun je eten?', answer: 'Wortel, stengel, blad, bloem, vrucht, zaad.'},
+    {question: 'Wat gebeurt er in de herfst met planten?', answer: 'Bladeren vallen, geen groei door gebrek aan fotosynthese.'},
+    {question: 'Waarom zijn nerven belangrijk?', answer: 'Ze transporteren water en voedingsstoffen in het blad.'}
+  ];
+
+  let score = 0;
+  const container = document.querySelector('.flashcard-container');
+  const scoreDisplay = document.getElementById('score');
+
+  function renderCards(cards) {
+    container.innerHTML = '';
+    cards.forEach(card => {
+      const flashcard = document.createElement('div');
+      flashcard.classList.add('flashcard');
+
+      const inner = document.createElement('div');
+      inner.classList.add('card-inner');
+
+      const front = document.createElement('div');
+      front.classList.add('card-front');
+      front.textContent = card.question;
+
+      const back = document.createElement('div');
+      back.classList.add('card-back');
+      back.innerHTML = `<div>${card.answer}</div>`;
+
+      const correctBtn = document.createElement('button');
+      correctBtn.textContent = 'Correct';
+      correctBtn.classList.add('correct-btn');
+      correctBtn.addEventListener('click', () => {
+        score += 1;
+        scoreDisplay.textContent = score;
+        flashcard.style.visibility = 'hidden';
+      });
+
+      back.appendChild(correctBtn);
+      inner.appendChild(front);
+      inner.appendChild(back);
+      flashcard.appendChild(inner);
+
+      flashcard.addEventListener('click', () => {
+        flashcard.classList.toggle('flipped');
+      });
+
+      container.appendChild(flashcard);
+    });
+  }
+
+  function shuffleCards() {
+    for (let i = flashcards.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [flashcards[i], flashcards[j]] = [flashcards[j], flashcards[i]];
+    }
+    renderCards(flashcards);
+  }
+
+  document.getElementById('shuffle-btn').addEventListener('click', shuffleCards);
+
+  // Initial render
+  renderCards(flashcards);
+</script>
